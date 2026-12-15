@@ -209,3 +209,24 @@ footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid #ffffff14;di
 .rv figcaption b{display:block;font-weight:600}
 .rv figcaption span{color:var(--mut);font-size:14.5px}
 @media(max-width:900px){.rvs .rv{flex-basis:86%}}
+
+/* post do blog */
+.artigo-s{padding:64px 0 88px}
+.artigo-g{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:64px;align-items:start}
+.artigo{max-width:72ch;font-size:18px;line-height:1.75}
+.artigo .meta{font-size:14px;color:var(--mut);margin:0 0 28px;font-family:"Zalando Sans Expanded",Gantari,sans-serif;line-height:1.7}
+.artigo .meta a{color:var(--accT)}
+.artigo .capa{display:block;width:100%;height:auto;margin:0 0 40px}
+.artigo .abre{font-size:21px;line-height:1.6}
+.artigo h2{font-size:clamp(26px,3.2vw,34px);margin:52px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.artigo h3{font-size:clamp(21px,2.4vw,25px);margin:36px 0 12px}
+.artigo p{margin:0 0 18px}
+.artigo ul,.artigo ol{margin:0 0 22px;padding-left:22px}
+.artigo li{margin-bottom:10px}
+.artigo li::marker{color:var(--accT)}
+.artigo a{color:var(--accT);text-underline-offset:3px}
+.artigo .aviso{font-size:14px;color:var(--mut);font-style:italic;margin-top:32px}
+.artigo-side{position:sticky;top:100px}
+.artigo-side .more{display:block;margin-top:18px}
+.post h3 a{text-decoration:none}.post h3 a:hover{text-decoration:underline}
+@media(max-width:900px){.artigo-g{grid-template-columns:1fr;gap:40px}.artigo-side{position:static}}

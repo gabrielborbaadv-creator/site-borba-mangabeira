@@ -87,10 +87,10 @@ def wa_buttons(a):
 
 NAV = [('index.html','Início'),('o-escritorio.html','O escritório'),('areas-de-atuacao.html','Áreas de atuação'),('socios.html','Sócios'),('blog.html','Blog'),('contato.html','Contato')]
 
-def page(fn, title, desc, active, body, search):
+def page(fn, title, desc, active, body, search, head='', full=None):
     cur = ' aria-current="page"'
     nav = ''.join(f'<a href="{h}"{cur if h==active else ""}>{t}</a>' for h,t in NAV)
-    full = f'{title} | Borba & Mangabeira Advocacia' if fn!='index.html' else 'Borba & Mangabeira Advocacia | Advogados em Brasília'
+    full = full or (f'{title} | Borba & Mangabeira Advocacia' if fn!='index.html' else 'Borba & Mangabeira Advocacia | Advogados em Brasília')
     areas_f = ''.join(f'<li><a href="{a["slug"]}.html">{a["curto"]}</a></li>' for a in AREAS)
     doc = f'''<!DOCTYPE html>
 <html lang="pt-BR">
@@ -104,7 +104,7 @@ def page(fn, title, desc, active, body, search):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@300;400;500&family=Gantari:wght@300;400;500;600&family=Zalando+Sans+Expanded:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head>
+{head}</head>
 <body>
 <header>
   <div class="w">
@@ -167,7 +167,7 @@ GALLERY = f'''<section id="instagram"><div class="w">
     <div class="igc"><span id="igPos">1 de 3</span><div><button type="button" id="igPrev" aria-label="Posts anteriores">‹</button><button type="button" id="igNext" aria-label="Próximos posts">›</button></div></div>
     <p class="note">Os posts do perfil aparecem aqui quando o site estiver no ar. Por enquanto, os quadros mostram só o símbolo.</p>
   </div></section>'''
-POST = '''<article class="post"><div><span class="lab">Em breve · Direitos LGBTQIA+</span><h3>Salário-maternidade para homens trans: o que diz a lei e como assegurar o benefício</h3><p>Por que o INSS ainda nega pedidos, o que é transfobia institucional e quais caminhos existem para garantir o direito.</p></div><a class="btn o" href="contato.html">Tirar uma dúvida</a></article>'''
+POST = '''<article class="post"><div><span class="lab">15 dez. 2026 · Direitos LGBTQIA+</span><h3><a href="homem-trans-gestante-salario-maternidade.html">Homens trans que gestam têm direito ao salário-maternidade?</a></h3><p>O fundamento do direito, os requisitos, o que fazer se o INSS exigir mudança de gênero no cadastro e quais caminhos existem.</p></div><a class="btn o" href="homem-trans-gestante-salario-maternidade.html">Ler o post</a></article>'''
 
 def socio_card(s, lines):
     return f'''<div class="socio"><img class="foto" src="{s["foto"]}" alt="Retrato de {s["nome"]}" width="480" height="600" loading="lazy"><div><h3>{s["nome"]}</h3><div class="r">{s["oab"]}</div><p>{lines}</p><a class="more" href="socios.html#{s["slug"]}">Conhecer trajetória →</a></div></div>'''
@@ -274,10 +274,99 @@ page('socios.html','Sócios','Conheça os sócios da Borba & Mangabeira Advocaci
 
 # ---------- Blog ----------
 blog = ph('Blog','Conheça e defenda seus direitos.','Conteúdos informativos, em linguagem acessível, sobre direitos e temas que atravessam a nossa atuação.',[('blog.html','Blog')]) + f'''
-<section><div class="w"><span class="lab">Publicações</span><h2>Posts recentes</h2>{POST}<p class="note">Os próximos posts aparecerão aqui assim que forem publicados.</p></div></section>
+<section><div class="w"><span class="lab">Publicações</span><h2>Posts recentes</h2>{POST}</div></section>
 {GALLERY.replace('<section id="instagram">','<section id="instagram" class="alt">')}'''
 page('blog.html','Blog','Blog da Borba & Mangabeira Advocacia: conteúdos informativos sobre direitos.','blog.html',blog,
  'Página de blog de um escritório de advocacia, com lista de posts informativos sobre direitos e galeria paginada do Instagram. Visual sóbrio em azul quase preto, off-white e bege.')
+
+# ---------- Posts do blog ----------
+SITE = 'https://borbaemangabeira.com.br'
+def post_page(slug, seo_title, desc, h1, lead, tag, data, capa, alt, corpo):
+    url = f'{SITE}/{slug}.html'
+    head = f'''<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Borba & Mangabeira Advocacia">
+<meta property="og:title" content="{html.escape(seo_title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/{capa}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+'''
+    body = ph(tag, h1, lead, [('blog.html','Blog'),(slug+'.html','Post')]) + f'''
+<section class="artigo-s"><div class="w artigo-g">
+  <article class="artigo">
+    <p class="meta">Por <a href="socios.html#gabriel">Gabriel V. Borba</a> · Borba &amp; Mangabeira Advocacia<br>{data}</p>
+    <img class="capa" src="{capa}.webp" alt="{html.escape(alt)}" width="1600" height="840">
+    {corpo}
+  </article>
+  <aside class="side artigo-side"><h3>Precisa de orientação?</h3><p style="margin:0 0 18px;color:var(--mut)">Cada caso depende dos documentos e da situação previdenciária de quem faz o pedido. Converse com o escritório.</p><a class="btn d" style="width:100%" href="{wa_link(GAB, 'salário-maternidade de homem trans')}" target="_blank" rel="noopener">Falar com o Dr. Gabriel</a><a class="more" href="blog.html">← Voltar ao blog</a></aside>
+</div></section>{BAND}'''
+    page(slug+'.html', seo_title, desc, 'blog.html', body,
+         'Post de blog de um escritório de advocacia, com título, autoria, imagem de capa, texto jurídico informativo com subtítulos, lista de passos e chamada para consulta. Visual sóbrio em azul quase preto, off-white e bege.',
+         head=head, full=f'{seo_title} | Borba & Mangabeira Advocacia')
+
+L8213 = 'https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm'
+ADPF787 = 'https://noticias.stf.jus.br/postsnoticias/declaracao-de-nascimento-deve-ter-termos-inclusivos-para-contemplar-pessoas-trans-decide-stf/'
+ADI2110 = 'https://portal.stf.jus.br/processos/detalhe.asp?incidente=1795150'
+L15415 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15415.htm'
+def ext(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+
+post_page(
+ 'homem-trans-gestante-salario-maternidade',
+ 'Homem trans que gestou tem direito ao salário-maternidade?',
+ 'Homem trans que deu à luz pode receber salário-maternidade? Veja o que diz a lei, os requisitos e o que fazer se o INSS criar obstáculos.',
+ 'Homens trans que gestam têm direito ao salário-maternidade?',
+ 'Entenda o que diz a lei e como se proteger.',
+ 'Direito previdenciário · Pessoas trans',
+ 'Publicado em 15 de dezembro de 2026',
+ 'capa-homem-trans-salario-maternidade',
+ "Capa com o título 'Homens trans que gestam têm direito ao salário-maternidade?' e o logotipo do escritório Borba & Mangabeira Advocacia.",
+ f'''<p class="abre">Na nossa avaliação, sim. O homem trans que gestou e deu à luz pode receber o salário-maternidade, desde que cumpra os requisitos previdenciários. O que dá origem ao benefício, nesse caso, é o parto.</p>
+<p>Ainda assim, há relatos recentes de dificuldade para registrar o pedido no INSS quando os documentos já estão no gênero masculino. Entenda o que diz a lei e como se proteger.</p>
+
+<h2>Por que esse direito existe?</h2>
+<p>A Constituição fala em “licença à gestante” (art. 7º, XVIII). A capacidade de gestar não é exclusiva das mulheres.</p>
+<p>É verdade que o art. 71 da {ext(L8213,'Lei nº 8.213/1991')} foi escrito no feminino e menciona a “segurada”. A leitura que defendemos considera a finalidade da norma: proteger quem passa pelo parto e a criança, com igualdade e sem discriminação.</p>
+<p>A própria lei mostra que o benefício não é exclusivamente feminino. Desde 2013, o art. 71-A o garante ao “segurado ou segurada” que adota ou obtém guarda para adoção.</p>
+<p>O Supremo Tribunal Federal (STF) também tem decisões relevantes. Elas não trataram especificamente do salário-maternidade, mas reforçam esse entendimento:</p>
+<ul>
+<li><strong>ADI 4.275 (2018):</strong> reconheceu o direito de alterar nome e gênero no registro civil sem cirurgia ou tratamento hormonal.</li>
+<li><strong>{ext(ADPF787,'ADPF 787 (2024)')}:</strong> determinou o acesso pleno de pessoas trans à saúde e a adaptação dos sistemas do SUS. Também definiu o termo “parturiente/mãe” na Declaração de Nascido Vivo.</li>
+</ul>
+
+<h3>Quais são os requisitos?</h3>
+<p>É preciso ter qualidade de segurado, ou seja, estar protegido pelo INSS na data do parto. O salário-maternidade não exige número mínimo de contribuições: a lei já dispensava empregados, domésticos e avulsos, e o STF afastou a exigência para as demais categorias ({ext(ADI2110,'ADI 2.110')}, 2024). Em regra, o benefício dura 120 dias.</p>
+
+<h2>O INSS pode exigir a mudança de gênero no cadastro?</h2>
+<p>Não. Nenhuma lei obriga um homem trans a voltar ao gênero feminino, mesmo temporariamente, para receber um benefício. A Administração Pública não pode criar requisitos que a lei não prevê, e limitação de sistema não é justificativa.</p>
+<p>Ser pai e ter gestado não são informações incompatíveis. O Estado deve reconhecer as duas.</p>
+
+<h3>Isso pode ser transfobia institucional?</h3>
+<p>Pode. Ela ocorre quando normas, práticas ou sistemas de uma instituição restringem direitos de pessoas trans. Não é preciso que um servidor tenha intenção de discriminar.</p>
+<p>Um formulário aparentemente neutro, que só admite parto de quem está registrado no feminino, pode produzir discriminação indireta. Quem deve se adaptar é o Estado.</p>
+
+<h2>O que fazer se o INSS criar obstáculos?</h2>
+<ol>
+<li><strong>Não altere o cadastro sem antes buscar orientação.</strong> Você não é obrigado a abrir mão da sua identidade para exercer um direito.</li>
+<li><strong>Peça a exigência por escrito</strong>, com a indicação do fundamento legal.</li>
+<li><strong>Guarde as provas:</strong> protocolos, mensagens, telas do sistema e documentos da gestação e do parto.</li>
+<li><strong>Registre uma reclamação</strong> na Ouvidoria.</li>
+<li><strong>Procure ajuda jurídica</strong> na Defensoria Pública da União, que presta assistência gratuita a quem não pode pagar, ou com a advocacia de sua confiança.</li>
+</ol>
+
+<h3>Há prazo para o INSS responder?</h3>
+<p>Sim, quando o próprio INSS paga o benefício. A {ext(L15415,'Lei nº 15.415/2026')} fixa até 30 dias a partir do requerimento. Descumprido o prazo, a concessão é automática e provisória, sujeita a análise posterior. A regulamentação prevê ressalvas: o tempo à espera do cumprimento de uma exigência, por exemplo, não entra na contagem. Quem tem carteira assinada, em regra, recebe por meio da empresa.</p>
+
+<h3>E se o problema continuar?</h3>
+<p>Conforme o caso, é possível acionar a Justiça Federal, inclusive com pedido de urgência, ou impetrar mandado de segurança, que tem prazo de 120 dias. Também pode haver indenização por danos morais, a depender das provas. Quando a falha atinge várias pessoas, o Ministério Público Federal e a Defensoria podem atuar de forma coletiva.</p>
+<p>Se você já aceitou alterar o cadastro para garantir o sustento da família, a responsabilidade pela barreira não é sua. Vale buscar orientação sobre como proteger seus direitos.</p>
+
+<h2>Precisa de orientação?</h2>
+<p>Cada situação depende dos documentos e da condição previdenciária de quem faz o pedido. Em caso de dúvida, o escritório Borba &amp; Mangabeira Advocacia está à disposição para prestar esclarecimentos.</p>
+<p class="aviso">Conteúdo informativo, atualizado em 15 de dezembro de 2026. Não substitui a análise individual do caso.</p>''')
 
 # ---------- Contato ----------
 cont = ph('Contato','Fale com a gente.','Atendemos presencialmente em Brasília e on-line em todo o país, sempre com hora marcada.',[('contato.html','Contato')]) + f'''
