@@ -1,0 +1,211 @@
+/* Manual da marca: #141C26 azul-noite · #8A705F marrom · #7C7D7F cinza · #BAA08F bege · #EAE7E2 off-white | Fahkwang (títulos) · Zalando Sans Expanded (apoio) · Gantari (textos) */
+:root{color-scheme:light dark;--nav:#141C26;--mar:#8A705F;--cin:#7C7D7F;--bege:#BAA08F;--off:#EAE7E2;--bg:light-dark(#f6f4f0,#141C26);--alt:light-dark(#EAE7E2,#1b2532);--card:light-dark(#ffffff,#202b39);--ink:light-dark(#141C26,#EAE7E2);--mut:light-dark(#5a5f66,#b3b4b6);--line:light-dark(#d9d3ca,#2e3a4a);--accT:light-dark(#8A705F,#BAA08F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Gantari,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fahkwang,Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+.lab{font-family:"Zalando Sans Expanded",Gantari,sans-serif;font-size:13.5px;color:var(--accT);display:block;margin-bottom:14px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.lead{color:var(--mut);font-size:18px;max-width:62ch;margin:16px 0 0}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--bege);color:var(--nav);text-decoration:none;font:500 14px "Zalando Sans Expanded",Gantari,sans-serif;border:1.5px solid var(--bege);cursor:pointer}
+.btn:hover{background:var(--off);border-color:var(--off)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.o:hover{background:#8881}
+.btn.d{background:var(--nav);color:var(--off);border-color:var(--nav)}
+.more{display:inline-block;margin-top:14px;color:var(--accT);font:500 14px "Zalando Sans Expanded",Gantari,sans-serif;text-decoration:none}
+.more:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bege);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* topo */
+header{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--off);border-bottom:1px solid #ffffff12}
+header .w{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo img{display:block;height:30px;width:auto}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font:400 13.5px "Zalando Sans Expanded",Gantari,sans-serif;color:#cfd2d6;border-bottom:1.5px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--bege)}
+nav a[aria-current]{border-bottom-color:var(--bege)}
+@media(max-width:900px){header .w{padding-top:10px}nav{margin:0 -20px;padding:0 10px 4px;width:calc(100% + 40px)}}
+
+/* abertura da home */
+.hero{background:var(--nav);color:var(--off);padding:0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;min-height:min(640px,82vh);padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:300}
+.hero p{color:#c4c7cc;font-size:19px;max-width:50ch;margin:24px 0 34px}
+.hero .lab{color:var(--bege)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.arte{position:relative;aspect-ratio:1;max-height:560px;width:100%;justify-self:end;overflow:hidden;border:1px solid #BAA08F44}
+.arte img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:36px;min-height:0}.arte{aspect-ratio:5/4;justify-self:stretch}}
+
+/* abertura das páginas internas */
+.ph{background:linear-gradient(90deg,#141C26 40%,#141C26d9 65%,#141C2699),url(padrao.webp) right center/auto 140% no-repeat,#141C26;color:var(--off);padding:72px 0 64px}
+.ph h1{font-size:clamp(34px,4.6vw,54px);font-weight:300;max-width:20ch}
+.ph .lead{color:#c4c7cc}
+.ph .lab{color:var(--bege)}
+.crumb{font:400 13px "Zalando Sans Expanded",Gantari,sans-serif;color:#9ea3aa;margin-bottom:22px}
+.crumb a{color:#cfd2d6;text-decoration:none}
+.crumb a:hover{color:var(--bege)}
+
+/* blocos de texto */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
+.rows div{padding:24px 0;border-top:1px solid var(--line)}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows h3{font-size:23px;margin-bottom:6px}
+.rows p{margin:0;color:var(--mut)}
+.prose p{margin:0 0 16px;max-width:66ch}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.mvv article{background:var(--card);padding:32px 28px;border-top:3px solid var(--bege)}
+.mvv h3{font-size:26px;margin-bottom:10px}
+.mvv p,.mvv ul{margin:0;color:var(--mut)}
+.mvv ul{padding-left:18px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:28px}.mvv{grid-template-columns:1fr}}
+
+/* áreas */
+.alt{background:var(--alt)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.areas article{display:flex;flex-direction:column;background:var(--card);padding:32px 28px;border-bottom:3px solid var(--bege)}
+.areas h3 a{text-decoration:none}
+.areas h3 a:hover{color:var(--accT)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+.acts .more{margin:0}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--nav);color:var(--off);text-decoration:none;font:500 13px "Zalando Sans Expanded",Gantari,sans-serif}
+.wa:hover{background:var(--mar)}
+:root[data-theme=dark] .wa{background:var(--bege);color:var(--nav)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wa{background:var(--bege);color:var(--nav)}}
+.areas svg{width:34px;height:34px;color:var(--accT);margin-bottom:18px}
+.areas h3{font-size:22px;margin-bottom:8px}
+.areas p{margin:0;color:var(--mut);font-size:16px;flex:1}
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.areas{grid-template-columns:1fr}}
+.serv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.serv li{padding:16px 0 16px 30px;border-bottom:1px solid var(--line);position:relative}
+.serv li::before{content:"";position:absolute;left:0;top:25px;width:14px;height:1.5px;background:var(--bege)}
+@media(max-width:700px){.serv{grid-template-columns:1fr}}
+.side{background:var(--card);padding:30px;border:1px solid var(--line);align-self:start}
+.side h3{font-size:24px;margin-bottom:16px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:16px;text-decoration:none}
+.who img{width:64px;height:80px;object-fit:cover}
+.who b{display:block;font-weight:600}
+.who span{color:var(--mut);font-size:14.5px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.others{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.others a{padding:10px 16px;border:1px solid var(--line);text-decoration:none;font-size:15px;background:var(--card)}
+.others a:hover{border-color:var(--bege)}
+
+/* sócios */
+.socios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.socio{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:start;padding:30px;background:var(--card);border:1px solid var(--line)}
+.foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--nav)}
+.socio h3{font-size:27px}
+.socio .r{font:400 13px "Zalando Sans Expanded",Gantari,sans-serif;color:var(--accT);margin:8px 0 14px}
+.socio ul{margin:0;padding-left:18px;color:var(--mut);font-size:15.5px}
+.socio li{margin-bottom:5px}
+.socio p{margin:0 0 12px;color:var(--mut);font-size:16px}
+@media(max-width:900px){.socios{grid-template-columns:1fr}}
+@media(max-width:480px){.socio{grid-template-columns:1fr}.foto{max-width:260px}}
+.bio{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+.bio:first-of-type{border-top:0;padding-top:0}
+.bio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bio h2{font-size:clamp(30px,3.6vw,40px)}
+.bio .r{font:400 13.5px "Zalando Sans Expanded",Gantari,sans-serif;color:var(--accT);margin:10px 0 20px}
+.bio h3{font-size:20px;margin:26px 0 10px}
+.bio ul{margin:0;padding-left:18px;color:var(--mut)}
+.bio li{margin-bottom:6px}
+.bio p{color:var(--mut);margin:0 0 14px}
+.bio .ct2{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:16px}
+.bio .ct2 a{text-decoration:none;border-bottom:1px solid var(--bege)}
+@media(max-width:800px){.bio{grid-template-columns:1fr;gap:28px}.bio img{max-width:340px}}
+
+/* atendimento */
+.dark{background:var(--nav);color:var(--off)}
+.dark .lead,.dark p{color:#c4c7cc}
+.dark .lab{color:var(--bege)}
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{position:relative;padding-top:62px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border:1.5px solid var(--bege);color:var(--bege);display:grid;place-items:center;font-family:Fahkwang,serif;font-size:19px}
+.steps li::after{content:"";position:absolute;top:22px;left:56px;right:-12px;height:1px;background:#BAA08F55}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;font-size:16px}
+.plantao{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:34px;background:linear-gradient(90deg,#141C26f2 45%,#141C2699),url(padrao.webp) center/cover;border:1px solid #BAA08F44;color:var(--off)}
+.plantao h3{font-size:30px}
+.plantao p{margin:8px 0 0;color:#c4c7cc}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:34px 20px}.steps li::after{display:none}.plantao{grid-template-columns:1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* blog */
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:40px;padding:36px;background:var(--card);border-left:3px solid var(--bege)}
+.post .lab{margin-bottom:10px}
+.post h3{font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+.post p{margin:0;color:var(--mut)}
+@media(max-width:700px){.post{grid-template-columns:1fr}}
+
+/* instagram */
+.ig-top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.ig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:36px;gap:10px}
+.ig::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ig a{position:relative;aspect-ratio:4/5;display:block;overflow:hidden;background:var(--nav)}
+.ig a::before{content:"";position:absolute;inset:0;background:url(padrao.webp) center/cover;opacity:.28}
+.ig a img{position:absolute;left:50%;top:50%;width:34%;transform:translate(-50%,-50%);opacity:.9}
+.ig a img.real{width:100%;height:100%;left:0;top:0;transform:none;object-fit:cover;opacity:1}
+.ig a:hover::before{opacity:.45}
+.igc{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.igc div{display:flex;gap:8px}
+.igc button{width:48px;height:48px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.igc button:hover{border-color:var(--bege)}
+.igc button:disabled{opacity:.35;cursor:default}
+.igc span{font:400 13.5px "Zalando Sans Expanded",Gantari,sans-serif;color:var(--mut)}
+@media(max-width:900px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* contato */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px}
+.ct dl{margin:0;display:grid;gap:24px;align-content:start}
+.ct dt{font:400 13px "Zalando Sans Expanded",Gantari,sans-serif;color:var(--accT)}
+.ct dd{margin:4px 0 0;font-size:19px}
+.pc dd+dd{margin-top:2px;font-size:17px}
+.ct dd a{text-decoration:none;border-bottom:1px solid var(--bege)}
+.hrs{background:var(--card);padding:30px;align-self:start}
+.hrs h3{font-size:24px;margin-bottom:12px}
+.hrs div{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hrs div:last-of-type{border:0}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+
+/* faixa de chamada */
+.band{background:var(--alt);padding:64px 0}
+.band .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.band h2{font-size:clamp(26px,3.4vw,36px);max-width:24ch}
+
+/* rodapé */
+footer{background:var(--nav);color:#b3b4b6;padding:56px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:36px}
+footer img{height:34px;width:auto;display:block;margin-bottom:18px}
+footer h4{margin:0 0 12px;font:500 13px "Zalando Sans Expanded",Gantari,sans-serif;color:var(--bege)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--bege)}
+footer p{margin:4px 0 0}
+footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:14px}
+@media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+
+/* avaliações: com uma só, destaque; com mais, carrossel lado a lado */
+.rvs{display:flex;gap:20px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rvs::-webkit-scrollbar{display:none}
+.rvs .rv{flex:0 0 calc((100% - 40px)/2.4);scroll-snap-align:start}
+.rvs.one{overflow:visible}
+.rvs.one .rv{flex:0 1 760px}
+.rv{margin:0;background:var(--card);padding:34px 32px;border-top:3px solid var(--bege);display:flex;flex-direction:column;gap:18px}
+.rv .st{color:var(--mar);letter-spacing:3px;font-size:18px}
+.rv blockquote{margin:0;font-family:Fahkwang,Georgia,serif;font-size:19px;line-height:1.45;flex:1}
+.rvs.one .rv blockquote{font-size:clamp(20px,2.2vw,25px);line-height:1.4}
+.rv figcaption b{display:block;font-weight:600}
+.rv figcaption span{color:var(--mut);font-size:14.5px}
+@media(max-width:900px){.rvs .rv{flex-basis:86%}}
