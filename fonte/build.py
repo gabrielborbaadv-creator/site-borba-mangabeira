@@ -358,7 +358,7 @@ post_page(
 </ol>
 
 <h3>Há prazo para o INSS responder?</h3>
-<p>Sim, quando o próprio INSS paga o benefício. A {ext(L15415,'Lei nº 15.415/2026')} fixa até 30 dias a partir do requerimento. Descumprido o prazo, a concessão é automática e provisória, sujeita a análise posterior. A regulamentação prevê ressalvas: o tempo à espera do cumprimento de uma exigência, por exemplo, não entra na contagem. Quem tem carteira assinada, em regra, recebe por meio da empresa.</p>
+<p>Sim, quando o próprio INSS paga o benefício. A {ext(L15415,'Lei nº 15.415/2026')} fixa até 30 dias a partir do requerimento. Descumprido o prazo, a concessão é automática e provisória, sujeita a análise posterior. Quem tem carteira assinada, em regra, recebe por meio da empresa.</p>
 
 <h3>E se o problema continuar?</h3>
 <p>Conforme o caso, é possível acionar a Justiça Federal, inclusive com pedido de urgência, ou impetrar mandado de segurança, que tem prazo de 120 dias. Também pode haver indenização por danos morais, a depender das provas. Quando a falha atinge várias pessoas, o Ministério Público Federal e a Defensoria podem atuar de forma coletiva.</p>
