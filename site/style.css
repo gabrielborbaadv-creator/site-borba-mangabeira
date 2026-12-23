@@ -225,6 +225,11 @@ footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid #ffffff14;di
 .artigo li{margin-bottom:10px}
 .artigo li::marker{color:var(--accT)}
 .artigo a{color:var(--accT);text-underline-offset:3px}
+.artigo table{width:100%;border-collapse:collapse;margin:0 0 26px;font-size:16px;line-height:1.5}
+.artigo th,.artigo td{text-align:left;vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.artigo th{font-weight:600;border-bottom:2px solid var(--bege)}
+.artigo td+td{white-space:nowrap}
+@media(max-width:600px){.artigo table{font-size:14px}.artigo td+td{white-space:normal}}
 .artigo .aviso{font-size:14px;color:var(--mut);font-style:italic;margin-top:32px}
 .artigo-side{position:sticky;top:100px}
 .artigo-side .more{display:block;margin-top:18px}

@@ -167,7 +167,8 @@ GALLERY = f'''<section id="instagram"><div class="w">
     <div class="igc"><span id="igPos">1 de 3</span><div><button type="button" id="igPrev" aria-label="Posts anteriores">‹</button><button type="button" id="igNext" aria-label="Próximos posts">›</button></div></div>
     <p class="note">Os posts do perfil aparecem aqui quando o site estiver no ar. Por enquanto, os quadros mostram só o símbolo.</p>
   </div></section>'''
-POST = '''<article class="post"><div><span class="lab">15 dez. 2026 · Direitos LGBTQIA+</span><h3><a href="homem-trans-gestante-salario-maternidade.html">Homens trans que gestam têm direito ao salário-maternidade?</a></h3><p>O fundamento do direito, os requisitos, o que fazer se o INSS exigir mudança de gênero no cadastro e quais caminhos existem.</p></div><a class="btn o" href="homem-trans-gestante-salario-maternidade.html">Ler o post</a></article>'''
+POST = '''<article class="post"><div><span class="lab">23 dez. 2026 · Execução penal</span><h3><a href="indulto-de-natal-2026-quem-pode-pedir.html">Saiu o indulto de Natal: quem pode pedir?</a></h3><p>O decreto do indulto de Natal de 2026 já está em vigor. Entenda quem tem direito, quem fica de fora e como apresentar o pedido.</p></div><a class="btn o" href="indulto-de-natal-2026-quem-pode-pedir.html">Ler o post</a></article>
+<article class="post"><div><span class="lab">15 dez. 2026 · Direitos LGBTQIA+</span><h3><a href="homem-trans-gestante-salario-maternidade.html">Homens trans que gestam têm direito ao salário-maternidade?</a></h3><p>O fundamento do direito, os requisitos, o que fazer se o INSS exigir mudança de gênero no cadastro e quais caminhos existem.</p></div><a class="btn o" href="homem-trans-gestante-salario-maternidade.html">Ler o post</a></article>'''
 
 def socio_card(s, lines):
     return f'''<div class="socio"><img class="foto" src="{s["foto"]}" alt="Retrato de {s["nome"]}" width="480" height="600" loading="lazy"><div><h3>{s["nome"]}</h3><div class="r">{s["oab"]}</div><p>{lines}</p><a class="more" href="socios.html#{s["slug"]}">Conhecer trajetória →</a></div></div>'''
@@ -281,7 +282,9 @@ page('blog.html','Blog','Blog da Borba & Mangabeira Advocacia: conteúdos inform
 
 # ---------- Posts do blog ----------
 SITE = 'https://borbaemangabeira.com.br'
-def post_page(slug, seo_title, desc, h1, lead, tag, data, capa, alt, corpo):
+def post_page(slug, seo_title, desc, h1, lead, tag, data, capa, alt, corpo,
+              lateral='Cada caso depende dos documentos e da situação previdenciária de quem faz o pedido. Converse com o escritório.',
+              assunto='salário-maternidade de homem trans'):
     url = f'{SITE}/{slug}.html'
     head = f'''<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -302,7 +305,7 @@ def post_page(slug, seo_title, desc, h1, lead, tag, data, capa, alt, corpo):
     <img class="capa" src="{capa}.webp" alt="{html.escape(alt)}" width="1600" height="840">
     {corpo}
   </article>
-  <aside class="side artigo-side"><h3>Precisa de orientação?</h3><p style="margin:0 0 18px;color:var(--mut)">Cada caso depende dos documentos e da situação previdenciária de quem faz o pedido. Converse com o escritório.</p><a class="btn d" style="width:100%" href="{wa_link(GAB, 'salário-maternidade de homem trans')}" target="_blank" rel="noopener">Falar com o Dr. Gabriel</a><a class="more" href="blog.html">← Voltar ao blog</a></aside>
+  <aside class="side artigo-side"><h3>Precisa de orientação?</h3><p style="margin:0 0 18px;color:var(--mut)">{lateral}</p><a class="btn d" style="width:100%" href="{wa_link(GAB, assunto)}" target="_blank" rel="noopener">Falar com o Dr. Gabriel</a><a class="more" href="blog.html">← Voltar ao blog</a></aside>
 </div></section>{BAND}'''
     page(slug+'.html', seo_title, desc, 'blog.html', body,
          'Post de blog de um escritório de advocacia, com título, autoria, imagem de capa, texto jurídico informativo com subtítulos, lista de passos e chamada para consulta. Visual sóbrio em azul quase preto, off-white e bege.',
@@ -313,6 +316,118 @@ ADPF787 = 'https://noticias.stf.jus.br/postsnoticias/declaracao-de-nascimento-de
 ADI2110 = 'https://portal.stf.jus.br/processos/detalhe.asp?incidente=1795150'
 L15415 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15415.htm'
 def ext(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+
+D13218 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13218.htm'
+D12790 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12790.htm'
+CF88 = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
+L15358 = 'https://legis.senado.leg.br/norma/42931693/publicacao/42933891'
+LEP = 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm'
+TEMA1400 = 'https://noticias.stf.jus.br/postsnoticias/stf-reitera-que-condenados-por-trafico-privilegiado-podem-ser-beneficiados-por-indulto/'
+SUM700 = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&amp;sumula=3633'
+SUM631 = 'https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=631.num.'
+TESES139 = 'https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%27139%27+INPATH%28TIT%29'
+
+post_page(
+ 'indulto-de-natal-2026-quem-pode-pedir',
+ 'Saiu o indulto de Natal 2026: quem pode pedir?',
+ 'O Decreto 13.218/2026 foi publicado. Veja quem tem direito ao indulto de Natal, quem fica de fora e como fazer o pedido à Justiça.',
+ 'Saiu o indulto de Natal: quem pode pedir?',
+ 'Veja as regras de 2026 e como apresentar o pedido.',
+ 'Execução penal',
+ 'Publicado em 23 de dezembro de 2026',
+ 'capa-indulto-de-natal-2026',
+ "Capa com o título 'Saiu o indulto de Natal: quem pode pedir?' e o logotipo do escritório Borba & Mangabeira Advocacia.",
+ f"""<p class="abre">O indulto de Natal de 2026 foi publicado nesta quarta-feira, 23 de dezembro, em edição extra do Diário Oficial da União. O {ext(D13218,'Decreto nº 13.218/2026')} permite o perdão ou a redução da pena de quem cumprir os requisitos até 25 de dezembro de 2026.</p>
+<p>O direito depende do crime, do tamanho da pena, do tempo já cumprido e da situação pessoal. O pedido pode ser feito pela própria pessoa condenada, por familiares, por advogado ou pela Defensoria Pública. A decisão cabe ao juízo da execução penal.</p>
+
+<h2>O que é o indulto de Natal</h2>
+<p>O indulto é o perdão da pena concedido pelo Presidente da República, por decreto, a todas as pessoas que se encaixem nas condições fixadas. A competência está no art. 84, XII, da {ext(CF88,'Constituição')}.</p>
+<p>O decreto também costuma trazer a <strong>comutação</strong>, que reduz a pena em vez de extingui-la. Quem não alcança o indulto pode ter direito a essa redução.</p>
+<p>Nenhum dos dois se confunde com a saída temporária, a chamada “saidinha”. Nela, a pessoa deixa a unidade por alguns dias e volta para continuar cumprindo a pena.</p>
+
+<h2>O que mudou em relação a 2025</h2>
+<p>Pouco. As principais frações de pena e os grupos com regras mais favoráveis foram mantidos. A data de referência passou para 25 de dezembro de 2026.</p>
+<p>A novidade de maior destaque está na lista de exclusões. Ela agora menciona os crimes de domínio social estruturado e de favorecimento a esse domínio, criados pela {ext(L15358,'Lei nº 15.358/2026')}, conhecida como Lei Antifacção.</p>
+<p>O decreto já está em vigor, mas cada caso precisa ser analisado pela Justiça.</p>
+
+<h2>Quem tem direito ao indulto de 2026</h2>
+<p>O tempo mínimo de pena deve ter sido cumprido até 25 de dezembro de 2026. Estas são algumas das principais hipóteses do art. 9º do decreto:</p>
+<table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Não reincidente</th><th scope="col">Reincidente</th></tr></thead>
+<tbody>
+<tr><td>Pena de até 8 anos, crime sem violência ou grave ameaça</td><td>1/5 da pena</td><td>1/3 da pena</td></tr>
+<tr><td>Pena de até 12 anos, crime sem violência ou grave ameaça</td><td>1/3 da pena</td><td>1/2 da pena</td></tr>
+<tr><td>Pena de até 4 anos, crime com violência ou grave ameaça</td><td>1/3 da pena</td><td>1/2 da pena</td></tr>
+<tr><td>Regime aberto, pena restritiva de direitos ou suspensão condicional da pena</td><td>1/6 da pena</td><td>1/5 da pena</td></tr>
+</tbody></table>
+<p><strong>Exemplo:</strong> uma pessoa não reincidente, condenada a 5 anos por furto qualificado sem violência, precisa ter cumprido 1 ano até a data de referência. O crime não pode estar na lista de exclusões, e os demais requisitos também são verificados.</p>
+<p>Há ainda hipóteses ligadas a estudo, trabalho externo, longos períodos de prisão e crimes patrimoniais de pequeno valor. Quem não alcança o indulto pode ter direito à comutação: em regra, redução de 1/5 da pena restante para quem já cumpriu 1/5, ou 1/4 em caso de reincidência.</p>
+
+<h3>Pessoas idosas, com deficiência e responsáveis por crianças</h3>
+<p>Em várias hipóteses, inclusive as da tabela, o tempo exigido cai pela metade. A regra alcança, entre outras pessoas:</p>
+<ul>
+<li>maiores de 60 anos;</li>
+<li>pessoas com deficiência;</li>
+<li>gestantes e mães de filhos de até 16 anos;</li>
+<li>homens que sejam os únicos responsáveis por filhos nessa condição;</li>
+<li>pessoas imprescindíveis aos cuidados de criança de até 12 anos.</li>
+</ul>
+<p>O decreto restringe essa redução quando o crime envolve violência ou grave ameaça contra filho, criança ou adolescente.</p>
+
+<h3>Mulheres</h3>
+<p>Mães de filhos de até 16 anos, avós responsáveis por netos nessa condição, mulheres com 60 anos ou mais e mulheres com menos de 21 anos têm uma regra especial. Em crimes sem violência ou grave ameaça, basta 1/8 da pena, desde que atendidos os demais requisitos. Mulheres com deficiência também são contempladas.</p>
+
+<h3>Pessoas com doença grave</h3>
+<p>O decreto alcança casos comprovados por laudo, como deficiências graves, gestação de alto risco, autismo severo e doença grave sem possibilidade de tratamento adequado na prisão. Para essas situações, não fixa tempo mínimo de pena.</p>
+
+<h2>Quem fica de fora</h2>
+<p>A Constituição, no art. 5º, XLIII, já proíbe graça e anistia para tortura, tráfico de drogas, terrorismo e crimes hediondos. O decreto aplica a vedação ao indulto e amplia a lista. Entre os excluídos estão condenações por:</p>
+<ul>
+<li>crimes hediondos ou equiparados, tortura e terrorismo;</li>
+<li>racismo;</li>
+<li>tráfico de drogas, nas modalidades indicadas no decreto;</li>
+<li>organização criminosa, milícia e crimes da Lei Antifacção;</li>
+<li>violência contra a mulher e determinados crimes sexuais;</li>
+<li>crimes contra o Estado Democrático de Direito;</li>
+<li>corrupção, peculato e lavagem de dinheiro, salvo quando a pena não passar de 4 anos.</li>
+</ul>
+<p>Também não têm direito pessoas que firmaram colaboração premiada, que estão em regime disciplinar diferenciado ou em presídio de segurança máxima, e integrantes de facção com liderança ou participação relevante. Nesse último caso, a negativa deve se basear em elementos objetivos.</p>
+
+<h3>E o tráfico privilegiado?</h3>
+<p>É diferente. O art. 33, § 4º, da Lei de Drogas permite reduzir a pena de quem é primário, tem bons antecedentes, não se dedica a atividades criminosas nem integra organização criminosa. O Supremo Tribunal Federal (STF) já decidiu, no {ext(TEMA1400,'Tema 1.400')}, que o indulto é possível nesses casos, porque o crime não é hediondo.</p>
+<p>O decreto de 2026 também não inclui essa modalidade entre as exclusões. Os demais requisitos continuam valendo.</p>
+
+<h3>Falta grave impede o indulto?</h3>
+<p>Pode impedir. O obstáculo é a punição por falta grave cometida nos 12 meses anteriores a 25 de dezembro de 2026, reconhecida em audiência com direito de defesa. A falta posterior à publicação do decreto não afasta o benefício.</p>
+
+<h2>Como pedir o indulto</h2>
+<p>A publicação do decreto não abre a porta da prisão automaticamente. É preciso que o juízo da execução penal reconheça que a pessoa cumpre os requisitos.</p>
+<p>Podem pedir a própria pessoa condenada, familiares, a defesa, a Defensoria Pública, a OAB e o Ministério Público, entre outros. O juiz também pode agir por iniciativa própria. <strong>O pedido não exige advogado</strong>, embora a orientação técnica ajude a conferir cálculos e a responder a eventuais objeções.</p>
+<ol>
+<li><strong>Confira o processo de execução.</strong> Verifique a pena total, os crimes, a data-base e o tempo já cumprido.</li>
+<li><strong>Atualize o cálculo.</strong> Prisão provisória e dias remidos por trabalho ou estudo podem fazer diferença.</li>
+<li><strong>Reúna os documentos.</strong> Os principais são o atestado de pena, o relatório de conduta e, conforme o caso, laudos médicos, certidões de nascimento dos filhos e certificados de estudo.</li>
+<li><strong>Apresente o pedido ao juízo da execução.</strong> Indique o artigo e o inciso do decreto que se aplicam ao caso.</li>
+<li><strong>Acompanhe a decisão.</strong> O Ministério Público e a defesa são ouvidos antes de o juiz decidir.</li>
+</ol>
+<p>Quem não pode pagar por advogado pode procurar gratuitamente a Defensoria Pública.</p>
+
+<h3>Ainda dá para pedir o indulto de 2025?</h3>
+<p>Sim, para quem já cumpria todos os requisitos do {ext(D12790,'Decreto nº 12.790/2025')} em 25 de dezembro de 2025. O texto não fixa prazo final para o pedido. Além disso, o {ext(TESES139,'Superior Tribunal de Justiça (STJ) entende')} que a decisão judicial apenas declara o direito de quem preencheu as condições do decreto.</p>
+<p>Quem só completou o tempo de pena depois dessa data deve verificar as regras de 2026.</p>
+
+<h3>E se o pedido for negado?</h3>
+<p>Cabe agravo em execução, previsto no art. 197 da {ext(LEP,'Lei de Execução Penal')}. O prazo é de 5 dias, conforme a {ext(SUM700,'Súmula 700 do STF')}. Por isso, a decisão deve ser analisada logo após a intimação.</p>
+
+<h2>O indulto limpa a ficha?</h2>
+<p>Não. O indulto extingue a pena, mas a condenação continua produzindo outros efeitos, como a possibilidade de caracterizar reincidência e o dever de reparar o dano. É o que decorre da {ext(SUM631,'Súmula 631 do STJ')}.</p>
+<p>A multa merece atenção própria. O decreto também permite perdoá-la em certas condições, inclusive quando a pessoa não tem capacidade econômica para pagar. A falta de pagamento não impede o indulto da pena de prisão.</p>
+
+<h2>Cuidado com promessas de liberdade</h2>
+<p>Ninguém pode garantir que uma pessoa será beneficiada antes da análise do processo e da decisão judicial. Desconfie de quem cobra para “colocar o nome na lista” do indulto.</p>
+<p class="aviso">Conteúdo informativo, atualizado em 23 de dezembro de 2026. Não substitui a análise individual do caso.</p>""",
+ lateral='Cada caso depende do processo de execução, do tempo de pena já cumprido e dos documentos. Converse com o escritório.',
+ assunto='indulto e execução penal')
 
 post_page(
  'homem-trans-gestante-salario-maternidade',
